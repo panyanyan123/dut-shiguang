@@ -1969,15 +1969,13 @@ body.sphere-mode{--edge8:5vw;--head8:clamp(62px,9.6svh,106px);background:#071727
 #notice10{position:fixed;z-index:125;bottom:9%;left:50%;transform:translate(-50%,12px);opacity:0;pointer-events:none;transition:opacity .28s,transform .28s;padding:14px 24px;background:#071b2ef2;color:#ffe2a7;font-size:clamp(14px,1.25vw,26px);max-width:90vw;width:max-content;text-align:center;box-shadow:0 6px 26px #0010202b}
 #notice10.show10{opacity:1;transform:translate(-50%,0)}
 .mast8 .tools8{gap:clamp(16px,1.6vw,36px)}
-#stage10[aria-pressed=true]{color:#ffe0a1}
-#stage10:hover{color:var(--sun8)}
 @media(min-width:1001px){
 .show10 .tools8,.show10 .lenses9 button,.show10 .footer9 .rail8 nav button,.show10 .cover8 .credit8{font-size:clamp(16px,1.24vw,28px)}
 .show10 .cue9,.show10 .legend9,.show10 .over8{font-size:clamp(15px,1.2vw,28px)}
 .show10 .text9 p,.show10 .into9,.show10 .coverText8 p,.show10 .dive8,.show10 .coverText8>a,.show10 .v3-room-content p:not(.v3-label){font-size:clamp(18px,1.48vw,32px)}
 .show10 .text9 p{max-width:min(38vw,26em)}
 }
-@media(max-width:1170px){.tools8 #stage10 span{display:none}.tools8 #stage10{width:32px;height:36px;gap:0}.mast8 .tools8{gap:12px}}
+@media(max-width:1170px){.mast8 .tools8{gap:12px}}
 @media(max-width:700px),(max-aspect-ratio:91/100){
  .orbit9[data-lens="-1"] .badge9{top:auto;bottom:0;font-size:clamp(12px,3.4vw,16px);letter-spacing:0}
  .orbit9 .badge9 b{display:none}
@@ -6037,7 +6035,7 @@ function art8(key){
  return pic?'<img src="'+pic.large+'" draggable="false" alt="'+s(pic.alt)+'" decoding="sync">':diagram8(key)
 }
 function Je(){
- return `<div class="mast8"><a class="mark8" href="#/" aria-label="大工拾光首页">${facade8()}<strong>大工拾光</strong><span>大连理工大学校园影像展馆</span></a><div class="tools8"><button id="stage10" title="答辩模式 (D)" aria-label="答辩模式" aria-pressed="false"><svg viewBox="0 0 24 24" width="19" height="19" stroke="currentColor" stroke-width="1.6" fill="none" aria-hidden="true"><path d="M2 4H22M4 4V16H20V4M12 16V21M7 22L12 18L17 22M9 12L12 9L15 11L18 7"/></svg><span>答辩模式</span></button><button id="play8" title="全屏播放精选影像，约 100 秒">${glyph8('play',17)}自动演示</button><button id="menu-toggle" aria-expanded="false" aria-controls="site-nav">菜单 ${glyph8('menu')}</button></div>
+ return `<div class="mast8"><a class="mark8" href="#/" aria-label="大工拾光首页">${facade8()}<strong>大工拾光</strong><span>大连理工大学校园影像展馆</span></a><div class="tools8"><button id="play8" title="全屏播放精选影像，约 100 秒">${glyph8('play',17)}自动演示</button><button id="menu-toggle" aria-expanded="false" aria-controls="site-nav">菜单 ${glyph8('menu')}</button></div>
  <nav id="site-nav" aria-label="主导航">${[['','时光回廊'],['themes','展览目录'],['archive','影像档案'],['map','校园地图'],['routes','兴趣路线'],['quiz','知识问答'],['credits','资料与致谢']].map(([route,label],i)=>`<a id="nav-${route||'home'}" href="#/${route}"><small>${two8(i+1)}</small>${label}${glyph8('arrow',18)}</a>`).join('')}</nav></div><div class="reading-progress" aria-hidden="true"></div>`
 }
 
@@ -6531,51 +6529,7 @@ function set10(){
  <div class="pins10">${spots10.map((s,j)=>`<button aria-label="查看${s}影像" data-spot="${j}" title="查看${s}影像" data-gallery="sphere-archive" data-photo="${Object.keys(k).indexOf(['main-2026-plaza','bochuan-2026-front','lingxi-2026-main'][j])}"></button>`).join('')}</div>
  </div>`
 }
-let presenting10=false,presentOwned10=false,priorAuto10=false,quiet10=false,flashTimer10;
-function hint10(label){
- const b=document.querySelector('#notice10');if(!b)return;
- b.textContent=label;b.classList.add('show10');clearTimeout(flashTimer10);flashTimer10=setTimeout(()=>b.classList.remove('show10'),3400)
-}
-function setup10(){
- const b=document.querySelector('#stage10');
- document.body.insertAdjacentHTML('beforeend','<div id="notice10" role="status"></div>');
- function set(val){
-  if(presenting10===val)return;
-  presenting10=val;document.documentElement.classList.toggle('show10',val);
-  if(val){priorAuto10=v3TourEnabled;v3TourEnabled=false}else v3TourEnabled=priorAuto10;
-  document.querySelector('.orbit9')?.dispatchEvent(new Event('mode10'));
-  b.setAttribute('aria-pressed',String(val));b.querySelector('span').textContent=val?'退出答辩':'答辩模式';
-  b.title=val?'按 1–5 进入各章，H 回首页，D 退出答辩模式':'答辩模式 (D)';
-  hint10(val?'数字键 1–5 进入专题　·　H 返回展厅　·　D 退出':'已退出答辩模式');
- }
- b.addEventListener('click',async()=>{
-  ne(false);set(!presenting10);
-  if(presenting10&&!document.fullscreenElement&&document.documentElement.requestFullscreen){
-   try{presentOwned10=true;await document.documentElement.requestFullscreen()}catch{presentOwned10=false;hint10('已启用答辩布局　·　可按 F11 全屏')}
-  }else if(!presenting10&&presentOwned10&&document.fullscreenElement){
-    presentOwned10=false;document.exitFullscreen?.().catch(()=>{})
-  }
- });
- document.addEventListener('fullscreenchange',()=>{
-  if(!document.fullscreenElement&&presentOwned10){presentOwned10=false;set(false)}
- });
- document.addEventListener('keydown',e=>{
-  if(e.altKey||e.ctrlKey||e.metaKey||e.repeat||e.target.closest?.('input,textarea,select,[contenteditable="true"]')||document.querySelector('dialog[open],.intro8')||v3Pending)return;
-  const key=e.key.toLowerCase();
-  if(key==='d'){e.preventDefault();b.click();return}
-  if(!presenting10)return;
-  if(key==='escape'&&!E.classList.contains('menu-open')){b.click();return}
-  if(!/^[1-5h]$/.test(key))return;
-  e.preventDefault();ne(false);
-  const home=Y.querySelector('.orbit9'),num=Number(key)-1;
-  if(home&&key!=='h'){
-    home.dispatchEvent(new CustomEvent('target10',{detail:num}));home.querySelector('#entry8').click()
-  }else {
-    const hash=key==='h'?'#/':'#/themes/'+x[num].id;
-    if(hash!==location.hash)location.hash=hash;else window.scrollTo(0,0)
-  }
- });
-}
+let presenting10=false,quiet10=false;
 function intro8(){
  const box=document.createElement('div');box.className='intro8 overture10';box.setAttribute('role','dialog');box.setAttribute('aria-label','展馆序幕');
  box.innerHTML=`${cosmic8()}<div class="prologue10"><div class="sketchTitle10">${etch10(0)}</div><strong>${Array.from('大工拾光').map((c,i)=>'<span style="--k:'+i+'">'+c+'</span>').join('')}</strong><p>从一座楼，到一代人的青春。</p></div><div class="firefly10">${series8(92,i=>'<i style="--x:'+((i*43%97)-48)+'vmin;--y:'+((i*73%53)-27)+'vmin;--u:'+Math.round(17*Math.sin(i*4.3))+'vmin;--v:'+Math.round(17*Math.cos(i*4.3))+'vmin"></i>')}</div><button>跳过序幕 ${glyph8('arrow',19)}</button>`;
@@ -7734,7 +7688,6 @@ function act8(f){
  if(f==='exit')stop8();
  if(f==='read'){stop8();const dest=slide8===12?'#/':'#/themes/'+x[reel8[slide8][0]].id;if(ae!==dest)location.hash=dest;else window.scrollTo(0,0)}
 }
-setup10();
 E.querySelector('#play8').addEventListener('click',start8);
 player8.addEventListener('pointermove',wake8);
 player8.addEventListener('click',e=>{
